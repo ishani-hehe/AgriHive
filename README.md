@@ -17,7 +17,7 @@
 
 **Built for [HackHazards '26](https://hackhazards.devfolio.co) by NAMESPACE**
 
-[Demo Pitch](demo_pitch.html) · [Architecture](#-system-architecture) · [Quick Start](#-quick-start) · [API Docs](#-api-reference)
+[Demo Pitch](https://htmlpreview.github.io/?https://github.com/lakshanmuruganandam/AgriHive/blob/main/demo_pitch.html) · [Architecture](#-system-architecture) · [Quick Start](#-quick-start) · [API Docs](#-api-reference)
 
 </div>
 
