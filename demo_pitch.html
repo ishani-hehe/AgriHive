@@ -3,113 +3,161 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgriHive | Pitch Demo</title>
+    <title>AgriHive | Crop Hazard Defense Network</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;600;900&display=swap');
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Inter', sans-serif;
-            background: #0f0f13;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            overflow: hidden;
-            flex-direction: column;
-        }
-        .hero-bg {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(135deg, #FDC830, #F37335);
-            opacity: 0.15;
-            z-index: -1;
-            animation: pulse 6s infinite alternate;
-        }
-        @keyframes pulse {
-            0% { transform: scale(1); opacity: 0.1; }
-            100% { transform: scale(1.1); opacity: 0.3; }
-        }
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 4rem;
-            border-radius: 24px;
-            text-align: center;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            animation: slideUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            opacity: 0;
-            transform: translateY(40px);
-        }
-        @keyframes slideUp {
-            to { opacity: 1; transform: translateY(0); }
-        }
-        h1 {
-            font-size: 5rem;
-            font-weight: 900;
-            margin: 0;
-            background: linear-gradient(135deg, #FDC830, #F37335);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -2px;
-        }
-        p.tagline {
-            font-size: 1.5rem;
-            font-weight: 300;
-            color: #a0a0ab;
-            margin-top: 10px;
-            letter-spacing: 1px;
-        }
-        .tags {
-            margin-top: 30px;
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .tag {
-            padding: 8px 16px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 50px;
-            font-size: 0.9rem;
-            color: #e0e0e0;
-            transition: all 0.3s ease;
-        }
-        .tag:hover {
-            background: rgba(255,255,255,0.2);
-            transform: scale(1.05);
-        }
-        .demo-btn {
-            margin-top: 40px;
-            padding: 15px 40px;
-            border: none;
-            border-radius: 12px;
-            background: #fff;
-            color: #000;
-            font-size: 1.2rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 20px rgba(255,255,255,0.2);
-        }
-        .demo-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 0 30px rgba(255,255,255,0.4);
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #FDC830; --secondary: #F37335; --dark: #0a0a0f; --glass: rgba(255,255,255,0.05); }
+        body { font-family: 'Inter', sans-serif; background: var(--dark); color: white; overflow-x: hidden; }
+        canvas#bg { position: fixed; top:0; left:0; width:100%; height:100%; z-index:0; }
+
+        .hero { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
+        .badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px; background: rgba(253,200,48,0.12); border: 1px solid rgba(253,200,48,0.25); border-radius: 50px; font-size: 0.85rem; color: var(--primary); margin-bottom: 2rem; animation: fadeInDown 0.8s ease forwards; opacity: 0; }
+        .badge .dot { width: 8px; height: 8px; background: var(--primary); border-radius: 50%; animation: blink 1.5s infinite; }
+        @keyframes blink { 0%,100%{opacity:1;}50%{opacity:0.2;} }
+
+        h1 { font-size: clamp(3rem, 8vw, 7rem); font-weight: 900; letter-spacing: -3px; line-height: 1; background: linear-gradient(135deg, #FDC830, #F37335); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: fadeInUp 1s ease 0.2s forwards; opacity: 0; }
+        .subtitle { font-size: clamp(1rem,2.5vw,1.6rem); font-weight: 300; color: #888; margin-top: 1rem; max-width: 700px; animation: fadeInUp 1s ease 0.4s forwards; opacity: 0; }
+
+        .stats-row { display: flex; gap: 3rem; margin-top: 3rem; animation: fadeInUp 1s ease 0.6s forwards; opacity: 0; flex-wrap: wrap; justify-content: center; }
+        .stat { text-align: center; }
+        .stat-number { font-size: 2.5rem; font-weight: 900; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .stat-label { font-size: 0.85rem; color: #666; text-transform: uppercase; letter-spacing: 2px; margin-top: 4px; }
+
+        .section { position: relative; z-index: 1; padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+        .section-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 4px; color: var(--primary); margin-bottom: 1rem; }
+        .section h2 { font-size: clamp(2rem,4vw,3.5rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 1.5rem; }
+        .section p { font-size: 1.1rem; color: #aaa; line-height: 1.8; max-width: 800px; }
+        .highlight { color: var(--primary); font-weight: 600; }
+
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+        .feature-card { background: var(--glass); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 2rem; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .feature-card:hover { transform: translateY(-8px); border-color: rgba(253,200,48,0.3); box-shadow: 0 20px 40px rgba(253,200,48,0.1); }
+        .feature-icon { font-size: 2rem; margin-bottom: 1rem; }
+        .feature-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .feature-card p { font-size: 0.95rem; color: #888; line-height: 1.6; }
+
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+        .tech-pill { padding: 10px 24px; background: linear-gradient(135deg, rgba(253,200,48,0.15), rgba(243,115,53,0.1)); border: 1px solid rgba(253,200,48,0.2); border-radius: 50px; font-size: 0.9rem; font-weight: 600; transition: all 0.3s ease; }
+        .tech-pill:hover { transform: scale(1.08); }
+
+        .arch-flow { margin-top: 3rem; padding: 2rem; background: var(--glass); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; }
+        .flow-row { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+        .flow-node { padding: 16px 28px; border-radius: 12px; font-weight: 700; font-size: 0.95rem; text-align: center; min-width: 160px; transition: all 0.3s ease; }
+        .flow-node:hover { transform: scale(1.05); }
+        .node-expo { background: linear-gradient(135deg, #4158D0, #C850C0); }
+        .node-sarvam { background: linear-gradient(135deg, #0093E9, #80D0C7); }
+        .node-fastapi { background: linear-gradient(135deg, #009245, #FCEE21); color: #000; }
+        .node-neo4j { background: linear-gradient(135deg, #018BFF, #00D084); }
+        .node-render { background: linear-gradient(135deg, #FDC830, #F37335); color: #000; }
+        .flow-arrow { font-size: 1.5rem; color: #555; animation: pa 2s infinite; }
+        @keyframes pa { 0%,100%{opacity:0.3;}50%{opacity:1;} }
+
+        .cta-section { text-align: center; padding: 6rem 2rem; position: relative; z-index: 1; }
+        .cta-btn { display: inline-block; padding: 18px 48px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border: none; border-radius: 14px; color: #000; font-size: 1.2rem; font-weight: 700; cursor: pointer; text-decoration: none; transition: all 0.4s ease; box-shadow: 0 10px 30px rgba(253,200,48,0.3); }
+        .cta-btn:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 20px 50px rgba(253,200,48,0.4); }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        @keyframes fadeInUp { from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);} }
+        @keyframes fadeInDown { from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);} }
+        footer { text-align: center; padding: 2rem; color: #444; font-size: 0.85rem; position: relative; z-index: 1; }
+        footer a { color: var(--primary); text-decoration: none; }
     </style>
 </head>
 <body>
-    <div class="hero-bg"></div>
-    <div class="glass-panel">
+    <canvas id="bg"></canvas>
+    <section class="hero">
+        <div class="badge"><span class="dot"></span>HackHazards '26 — Autonomous AgriTech Defense</div>
         <h1>AgriHive</h1>
-        <p class="tagline">Autonomous Crop Hazard Defense Network</p>
-        <div class="tags">
-            <span class="tag">AgriTech</span>\n            <span class="tag">AI Agents</span>\n            <span class="tag">Neo4j</span>\n            <span class="tag">Spatial Graphs</span>\n            <span class="tag">Sarvam AI</span>\n            <span class="tag">Render</span>\n            <span class="tag">ClimateTech</span>
+        <p class="subtitle">An <strong>autonomous crop hazard defense network</strong> that detects pesticide drift, pest invasions, and weather anomalies — then alerts downwind farms in their native language before damage hits.</p>
+        <div class="stats-row">
+            <div class="stat"><div class="stat-number" data-target="140">0</div><div class="stat-label">Million Farmers</div></div>
+            <div class="stat"><div class="stat-number" data-target="30">0</div><div class="stat-label">Min Early Alert</div></div>
+            <div class="stat"><div class="stat-number" data-target="12">0</div><div class="stat-label">Crop Types</div></div>
+            <div class="stat"><div class="stat-number" data-target="22">0</div><div class="stat-label">Languages</div></div>
         </div>
-        <button class="demo-btn">Initialize Autonomous Engine</button>
-    </div>
+    </section>
+
+    <section class="section reveal">
+        <div class="section-label">🚨 The Problem</div>
+        <h2>Farmers Lose ₹90,000 Crore Annually to Preventable Crop Loss</h2>
+        <p>When a farmer in Maharashtra sprays pesticide, the <span class="highlight">chemical drift travels downwind to neighboring farms</span> — destroying organic crops, contaminating water, and poisoning pollinators. But the neighbor has no warning system. India loses <span class="highlight">₹90,000 crore ($11B) annually</span> to preventable agricultural hazards. Current alert systems are SMS-based, English-only, and arrive hours too late.</p>
+    </section>
+
+    <section class="section reveal">
+        <div class="section-label">💡 The Solution</div>
+        <h2>A Graph-Powered Defense Grid for Every Farm</h2>
+        <p>AgriHive maps every farm into a <span class="highlight">Neo4j spatial knowledge graph</span> with wind direction, crop types, and neighbor relationships. When a hazard is reported via voice (Sarvam AI), the graph instantly computes <span class="highlight">all downwind farms within the drift radius</span> and triggers multilingual voice alerts through Render Workflows. Farmers hear the warning in Marathi, Telugu, or Kannada — not bureaucratic English — and have 30 minutes to cover their crops.</p>
+    </section>
+
+    <section class="section reveal">
+        <div class="section-label">🧬 Architecture</div>
+        <h2>Spatial Hazard Propagation Engine</h2>
+        <div class="arch-flow">
+            <div class="flow-row">
+                <div class="flow-node node-expo">📱 Farmer App<br><small>Voice Hazard Report</small></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node node-sarvam">🗣️ Sarvam AI<br><small>Indic STT + TTS</small></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node node-fastapi">⚡ FastAPI<br><small>Wind Vector Calc</small></div>
+            </div>
+            <div class="flow-row" style="margin-top: 1.5rem;">
+                <div class="flow-node node-neo4j">🕸️ Neo4j Spatial<br><small>Drift Radius Query</small></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node node-render">🌾 Render Workflows<br><small>Alert Cascade</small></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node node-expo">📲 Downwind Farms<br><small>Voice Alert in Local Dialect</small></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section reveal">
+        <div class="section-label">🔥 Features</div>
+        <h2>Protecting India's Food Security</h2>
+        <div class="feature-grid">
+            <div class="feature-card"><div class="feature-icon">🌬️</div><h3>Wind-Aware Drift Propagation</h3><p>Real-time wind vector integration computes exact pesticide drift radius and identifies all farms in the contamination zone.</p></div>
+            <div class="feature-card"><div class="feature-icon">🗣️</div><h3>Voice-First Reporting</h3><p>Farmers with limited literacy report hazards by speaking. Sarvam AI handles 22 Indian languages with agricultural vocabulary.</p></div>
+            <div class="feature-card"><div class="feature-icon">🕸️</div><h3>Neo4j Spatial Graph</h3><p>Farm-to-farm relationships encoded with GPS coordinates, crop types, organic certifications, and historical hazard data.</p></div>
+            <div class="feature-card"><div class="feature-icon">⚡</div><h3>30-Minute Early Warning</h3><p>From hazard report to downwind farm alert in under 2 minutes. Farmers get 30+ minutes to protect their crops.</p></div>
+            <div class="feature-card"><div class="feature-icon">🔄</div><h3>Autonomous Alert Cascade</h3><p>Render Workflows handle retry logic, delivery confirmation, and escalation to agricultural officers if farms don't acknowledge.</p></div>
+            <div class="feature-card"><div class="feature-icon">📊</div><h3>Crop Insurance Integration</h3><p>Automated hazard logs serve as verifiable evidence for crop insurance claims, reducing farmer losses.</p></div>
+        </div>
+    </section>
+
+    <section class="section reveal">
+        <div class="section-label">🛠️ Tech Stack</div>
+        <h2>Built for Rural India</h2>
+        <div class="tech-stack">
+            <span class="tech-pill">🐍 Python 3.10+</span>
+            <span class="tech-pill">⚡ FastAPI</span>
+            <span class="tech-pill">🕸️ Neo4j Spatial</span>
+            <span class="tech-pill">🗣️ Sarvam AI (STT + TTS)</span>
+            <span class="tech-pill">📱 React Native (Expo)</span>
+            <span class="tech-pill">🚀 Render Workflows</span>
+            <span class="tech-pill">🐳 Docker</span>
+            <span class="tech-pill">🌬️ OpenWeather API</span>
+            <span class="tech-pill">📊 GeoPandas</span>
+            <span class="tech-pill">🔐 OAuth 2.0</span>
+        </div>
+    </section>
+
+    <section class="cta-section reveal">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Protect Every Farm. Save Every Harvest.</h2>
+        <p style="color: #888; margin-bottom: 2rem; font-size: 1.1rem;">AgriHive is open source and ready for deployment.</p>
+        <a href="https://github.com/lakshanmuruganandam/AgriHive" class="cta-btn">⭐ Star on GitHub</a>
+    </section>
+    <footer>Built with 🌾 for <a href="#">HackHazards '26</a> by Lakshan Muruganandam</footer>
+
+    <script>
+        const canvas=document.getElementById('bg');const ctx=canvas.getContext('2d');canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+        const ps=[];for(let i=0;i<60;i++)ps.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,r:Math.random()*2,o:Math.random()*0.4+0.1});
+        function anim(){ctx.clearRect(0,0,canvas.width,canvas.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>canvas.width)p.vx*=-1;if(p.y<0||p.y>canvas.height)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(253,200,48,${p.o})`;ctx.fill();});
+        for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){const dx=ps[i].x-ps[j].x,dy=ps[i].y-ps[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<150){ctx.beginPath();ctx.moveTo(ps[i].x,ps[i].y);ctx.lineTo(ps[j].x,ps[j].y);ctx.strokeStyle=`rgba(253,200,48,${0.08*(1-d/150)})`;ctx.stroke();}}
+        requestAnimationFrame(anim);}anim();
+        window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+        document.querySelectorAll('.stat-number').forEach(el=>{const obs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){const t=parseInt(el.dataset.target);let c=0;const inc=t/60;const timer=setInterval(()=>{c+=inc;if(c>=t){c=t;clearInterval(timer);}el.textContent=Math.ceil(c);},16);obs.unobserve(el);}})});obs.observe(el);});
+        const ro=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('active');});},{threshold:0.1});document.querySelectorAll('.reveal').forEach(r=>ro.observe(r));
+    </script>
 </body>
 </html>
