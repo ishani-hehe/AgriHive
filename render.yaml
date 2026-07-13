@@ -1,0 +1,4 @@
+services:
+  - type: worker
+    name: background-orchestrator
+    env: python
