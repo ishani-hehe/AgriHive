@@ -183,6 +183,19 @@ Report a crop hazard and trigger downwind alerts.
 
 ---
 
+
+
+## 📱 Farmer Defense App
+Our Expo React Native app features:
+- **Voice Hazard Reporting**: Low-literacy friendly SOS interface.
+- **Nearby Farms Registry**: Neo4j spatial graph rendering of neighbors and organic status.
+- **Weather Intel**: Live OpenWeather integration with actionable advisories.
+
+## 🛡️ Production Middleware Stack
+- `RequestTimingMiddleware`: High-precision latency tracking and unique Request IDs.
+- `APIVersionMiddleware`: Explicit versioning and powered-by headers.
+- `CORSMiddleware`: Secure cross-origin policies.
+
 ## 🗺️ Roadmap
 
 | Phase | Feature | Timeline |

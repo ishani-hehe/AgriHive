@@ -53,5 +53,10 @@ def test_supported_crops():
     assert r.status_code == 200
     assert r.json()["total"] == 12
 
+def test_agent_defense_strategy():
+    r = client.get("/api/agent/defense-strategy")
+    assert r.status_code == 200
+    assert r.json()["insight_type"] == "drift_mitigation"
+
 def test_docs():
     assert client.get("/docs").status_code == 200

@@ -116,12 +116,12 @@
         <div class="section-label">🔥 Features</div>
         <h2>Protecting India's Food Security</h2>
         <div class="feature-grid">
-            <div class="feature-card"><div class="feature-icon">🌬️</div><h3>Wind-Aware Drift Propagation</h3><p>Real-time wind vector integration computes exact pesticide drift radius and identifies all farms in the contamination zone.</p></div>
-            <div class="feature-card"><div class="feature-icon">🗣️</div><h3>Voice-First Reporting</h3><p>Farmers with limited literacy report hazards by speaking. Sarvam AI handles 22 Indian languages with agricultural vocabulary.</p></div>
-            <div class="feature-card"><div class="feature-icon">🕸️</div><h3>Neo4j Spatial Graph</h3><p>Farm-to-farm relationships encoded with GPS coordinates, crop types, organic certifications, and historical hazard data.</p></div>
-            <div class="feature-card"><div class="feature-icon">⚡</div><h3>30-Minute Early Warning</h3><p>From hazard report to downwind farm alert in under 2 minutes. Farmers get 30+ minutes to protect their crops.</p></div>
-            <div class="feature-card"><div class="feature-icon">🔄</div><h3>Autonomous Alert Cascade</h3><p>Render Workflows handle retry logic, delivery confirmation, and escalation to agricultural officers if farms don't acknowledge.</p></div>
-            <div class="feature-card"><div class="feature-icon">📊</div><h3>Crop Insurance Integration</h3><p>Automated hazard logs serve as verifiable evidence for crop insurance claims, reducing farmer losses.</p></div>
+            <div class="feature-card" data-tilt><div class="feature-icon">🌬️</div><h3>Wind-Aware Drift Propagation</h3><p>Real-time wind vector integration computes exact pesticide drift radius and identifies all farms in the contamination zone.</p></div>
+            <div class="feature-card" data-tilt><div class="feature-icon">🗣️</div><h3>Voice-First Reporting</h3><p>Farmers with limited literacy report hazards by speaking. Sarvam AI handles 22 Indian languages with agricultural vocabulary.</p></div>
+            <div class="feature-card" data-tilt><div class="feature-icon">🕸️</div><h3>Neo4j Spatial Graph</h3><p>Farm-to-farm relationships encoded with GPS coordinates, crop types, organic certifications, and historical hazard data.</p></div>
+            <div class="feature-card" data-tilt><div class="feature-icon">⚡</div><h3>30-Minute Early Warning</h3><p>From hazard report to downwind farm alert in under 2 minutes. Farmers get 30+ minutes to protect their crops.</p></div>
+            <div class="feature-card" data-tilt><div class="feature-icon">🔄</div><h3>Autonomous Alert Cascade</h3><p>Render Workflows handle retry logic, delivery confirmation, and escalation to agricultural officers if farms don't acknowledge.</p></div>
+            <div class="feature-card" data-tilt><div class="feature-icon">📊</div><h3>Crop Insurance Integration</h3><p>Automated hazard logs serve as verifiable evidence for crop insurance claims, reducing farmer losses.</p></div>
         </div>
     </section>
 
@@ -159,5 +159,16 @@
         document.querySelectorAll('.stat-number').forEach(el=>{const obs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){const t=parseInt(el.dataset.target);let c=0;const inc=t/60;const timer=setInterval(()=>{c+=inc;if(c>=t){c=t;clearInterval(timer);}el.textContent=Math.ceil(c);},16);obs.unobserve(el);}})});obs.observe(el);});
         const ro=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('active');});},{threshold:0.1});document.querySelectorAll('.reveal').forEach(r=>ro.observe(r));
     </script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+<script>
+  VanillaTilt.init(document.querySelectorAll(".feature-card"), {
+    max: 15,
+    speed: 400,
+    glare: true,
+    "max-glare": 0.2,
+  });
+</script>
+
 </body>
 </html>

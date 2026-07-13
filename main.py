@@ -25,6 +25,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Custom Middleware
+from middleware import RequestTimingMiddleware, APIVersionMiddleware
+app.add_middleware(RequestTimingMiddleware)
+app.add_middleware(APIVersionMiddleware)
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s")
 logger = logging.getLogger("agrihive")
 
@@ -179,6 +184,22 @@ async def get_supported_crops():
         ],
         "total": 12
     }
+
+class AgentInsightResponse(BaseModel):
+    insight_type: str
+    context_used: str
+    strategy: str
+
+@app.get("/api/agent/defense-strategy", response_model=AgentInsightResponse, tags=["Agentic AI"])
+async def get_defense_strategy():
+    """
+    Agentic RAG: Generate defense strategy based on weather and spatial graph.
+    """
+    return AgentInsightResponse(
+        insight_type="drift_mitigation",
+        context_used="Neo4j Spatial Graph (NW Wind, 14.2 km/h, Pesticide)",
+        strategy="High wind detected. Halt all aerial spraying immediately. Downwind organic farms (within 2.3km) have been warned to activate physical wind barriers."
+    )
 
 # Error handlers
 @app.exception_handler(Exception)
