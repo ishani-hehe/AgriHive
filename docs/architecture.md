@@ -1,0 +1,1 @@
+# AgriHive Deep Dive Architecture\nThis document outlines the GraphRAG and Voice LLM constraints.
