@@ -8,6 +8,6 @@
     "splash": { "backgroundColor": "#0a0a0f" },
     "ios": { "supportsTablet": true, "bundleIdentifier": "com.agrihive.defense" },
     "android": { "package": "com.agrihive.defense", "permissions": ["RECORD_AUDIO", "ACCESS_FINE_LOCATION"] },
-    "extra": { "apiUrl": "https://agrihive-api.onrender.com" }
+    "extra": { "apiUrl": "http://192.168.1.39:8000" }
   }
 }
